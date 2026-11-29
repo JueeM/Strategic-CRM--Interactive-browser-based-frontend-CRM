@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lead Pipeline · Strategic CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="leads.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar"></aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Lead Pipeline</h1>
+          <p class="page-sub" id="leadCount">Drag a card to move a lead between stages.</p>
+        </div>
+        <div class="topbar__actions">
+          <button class="btn btn--ghost" id="theme-toggle">Dark mode</button>
+          <button class="btn btn--primary" id="addLead">+ New lead</button>
+        </div>
+      </div>
+
+      <!-- toolbar -->
+      <section class="card card--pad toolbar">
+        <div class="toolbar__group">
+          <label>Search</label>
+          <input class="input" id="search" placeholder="Lead title or client" />
+        </div>
+        <div class="toolbar__group">
+          <label>Consultant</label>
+          <select class="input" id="filterConsultant"></select>
+        </div>
+        <div class="toolbar__group">
+          <label>Health</label>
+          <select class="input" id="filterHealth">
+            <option value="">All health levels</option>
+            <option value="hot">Hot</option>
+            <option value="warm">Warm</option>
+            <option value="cool">Cool</option>
+            <option value="stale">Stale</option>
+          </select>
+        </div>
+        <div class="toolbar__group">
+          <label>Sort cards by</label>
+          <div class="segmented">
+            <button class="seg is-active" data-sort="score">Score</button>
+            <button class="seg" data-sort="value">Value</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- kanban -->
+      <section class="board" id="board"></section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="leads.js"></script>
+</body>
+</html>

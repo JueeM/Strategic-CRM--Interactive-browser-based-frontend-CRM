@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client 360 · Strategic CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="client360.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar"></aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Client 360</h1>
+          <p class="page-sub">One place for everything a client touches — projects, leads and every interaction.</p>
+        </div>
+        <div class="topbar__actions">
+          <button class="btn btn--ghost" id="theme-toggle">Dark mode</button>
+          <button class="btn" id="reset-data">Reset demo data</button>
+        </div>
+      </div>
+
+      <section class="c360">
+        <!-- client list -->
+        <aside class="card clients">
+          <div class="clients__search">
+            <input class="input" id="clientSearch" placeholder="Search clients" />
+          </div>
+          <div class="clients__list" id="clientList"></div>
+        </aside>
+
+        <!-- selected client detail -->
+        <section class="detail" id="detail"></section>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="client360.js"></script>
+</body>
+</html>

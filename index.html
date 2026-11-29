@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Command Center · Strategic CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar"><!-- filled by app.js --></aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Command Center</h1>
+          <p class="page-sub">Pipeline, lead health and team capacity at a glance.</p>
+        </div>
+        <div class="topbar__actions">
+          <button class="btn btn--ghost" id="theme-toggle">Dark mode</button>
+          <button class="btn" id="reset-data">Reset demo data</button>
+        </div>
+      </div>
+
+      <!-- KPI strip -->
+      <section class="kpis" id="kpis"></section>
+
+      <!-- charts -->
+      <section class="charts">
+        <div class="card card--pad chart-card">
+          <h3 class="chart-title">Leads by stage</h3>
+          <div class="chart-wrap"><canvas id="chartStage"></canvas></div>
+        </div>
+        <div class="card card--pad chart-card">
+          <h3 class="chart-title">Lead health mix</h3>
+          <div class="chart-wrap"><canvas id="chartHealth"></canvas></div>
+        </div>
+        <div class="card card--pad chart-card chart-card--wide">
+          <h3 class="chart-title">Active project slots per consultant</h3>
+          <div class="chart-wrap"><canvas id="chartCapacity"></canvas></div>
+        </div>
+      </section>
+
+      <!-- top leads -->
+      <section class="card card--pad top-leads">
+        <div class="row">
+          <h3 class="chart-title">Hottest leads by priority score</h3>
+          <span class="spacer"></span>
+          <a class="btn btn--sm btn--ghost" href="leads.html">Open pipeline</a>
+        </div>
+        <table class="table" id="topLeads"></table>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
